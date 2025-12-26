@@ -1,11 +1,18 @@
-# Personal Income Tax Calculator (2009 Rates)
+# Assignment: US Federal Personal Income Tax Calculator (2009 Rates)
+# Name: Kazeem Abdulazeez Ayomide
+# Matric No: BU24SEN1078
+# Department: Software Engineering
+# Course: COS201
+# Description: This program calculates the US federal personal income tax
+# using the 2009 US federal tax brackets.
 
 status = int(input("Enter filing status (0-single, 1-married jointly, 2-married separately, 3-head of household): "))
 income = float(input("Enter taxable income: "))
 
 tax = 0
 
-if status == 0:  # Single
+# Single Filers
+if status == 0:
     if income <= 8350:
         tax = income * 0.10
     elif income <= 33950:
@@ -19,7 +26,8 @@ if status == 0:  # Single
     else:
         tax = 8350 * 0.10 + (33950 - 8350) * 0.15 + (82250 - 33950) * 0.25 + (171550 - 82250) * 0.28 + (372950 - 171550) * 0.33 + (income - 372950) * 0.35
 
-elif status == 1:  # Married Filing Jointly
+# Married Filing Jointly
+elif status == 1:
     if income <= 16700:
         tax = income * 0.10
     elif income <= 67900:
@@ -33,7 +41,8 @@ elif status == 1:  # Married Filing Jointly
     else:
         tax = 16700 * 0.10 + (67900 - 16700) * 0.15 + (137050 - 67900) * 0.25 + (208850 - 137050) * 0.28 + (372950 - 208850) * 0.33 + (income - 372950) * 0.35
 
-elif status == 2:  # Married Filing Separately
+# Married Filing Separately
+elif status == 2:
     if income <= 8350:
         tax = income * 0.10
     elif income <= 33950:
@@ -47,7 +56,8 @@ elif status == 2:  # Married Filing Separately
     else:
         tax = 8350 * 0.10 + (33950 - 8350) * 0.15 + (68525 - 33950) * 0.25 + (104425 - 68525) * 0.28 + (186475 - 104425) * 0.33 + (income - 186475) * 0.35
 
-elif status == 3:  # Head of Household
+# Head of Household
+elif status == 3:
     if income <= 11950:
         tax = income * 0.10
     elif income <= 45500:
@@ -65,4 +75,5 @@ else:
     print("Invalid filing status")
     exit()
 
-print("Tax is:", round(tax, 2))
+# Print the result
+print("\nYour total federal income tax is: ${}".format(round(tax, 2)))
